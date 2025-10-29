@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Recta{% endblock %}
+
+{% block content %}
+<h2>Tema: La Recta</h2>
+<p>Selecciona un subtema y completa los datos requeridos:</p>
+
+<form method="POST">
+  <label for="opcion">Elige un cálculo:</label>
+  <select name="opcion" id="opcion" required>
+    <option value="">--Seleccionar--</option>
+    <option value="distancia">Distancia entre dos puntos</option>
+    <option value="pendiente">Razón de cambio (pendiente)</option>
+    <option value="punto_medio">Punto medio</option>
+    <option value="division_segmento">División de un segmento en una razón</option>
+    <option value="ecuacion_general">Ecuación general de la recta</option>
+  </select>
+  <br><br>
+
+  <label for="x1">x₁:</label>
+  <input type="number" step="any" name="x1" required><br>
+
+  <label for="y1">y₁:</label>
+  <input type="number" step="any" name="y1" required><br>
+
+  <label for="x2">x₂:</label>
+  <input type="number" step="any" name="x2" required><br>
+
+  <label for="y2">y₂:</label>
+  <input type="number" step="any" name="y2" required><br>
+
+  <div id="razonInput" style="display:none;">
+    <label for="razon">Razón (m:n):</label>
+    <input type="text" name="razon" placeholder="Ejemplo: 2:3">
+  </div>
+
+  <button type="submit">Calcular</button>
+</form>
+
+{% if resultado %}
+  <div class="result">
+    <p><strong>Resultado:</strong><br>{{ resultado|safe }}</p>
+  </div>
+{% endif %}
+
+{% if imagen %}
+  <h3>Gráfica:</h3>
+  <img src="data:image/png;base64,{{ imagen }}" alt="Gráfico de la recta" 
+       style="max-width:500px;border:2px solid #ccc;border-radius:10px;">
+{% endif %}
+
+<script>
+  // Mostrar el campo de razón solo cuando se elige "división de segmento"
+  document.getElementById('opcion').addEventListener('change', function() {
+    document.getElementById('razonInput').style.display = 
+      this.value === 'division_segmento' ? 'block' : 'none';
+  });
+</script>
+{% endblock %}

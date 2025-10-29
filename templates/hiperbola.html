@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Hipérbola{% endblock %}
+
+{% block content %}
+<h2>Tema: Hipérbola</h2>
+
+<form method="POST">
+    <label>A (x²):</label><input type="number" step="any" name="A" required>
+    <label>B (xy):</label><input type="number" step="any" name="B" required>
+    <label>C (y²):</label><input type="number" step="any" name="C" required>
+    <label>D (x):</label><input type="number" step="any" name="D" required>
+    <label>E (y):</label><input type="number" step="any" name="E" required>
+    <label>F:</label><input type="number" step="any" name="F" required>
+    <button type="submit">Calcular</button>
+</form>
+
+{% if resultados %}
+    <h3>Resultados</h3>
+    <p><strong>Ecuación General:</strong> \\( {{ resultados.ecuacion }} \\)</p>
+    <p><strong>Centro:</strong> {{ resultados.centro }}</p>
+    <p><strong>Clasificación:</strong> {{ resultados.clase }}</p>
+
+    {% if resultados.a %}
+    <p><strong>a:</strong> {{ resultados.a }}</p>
+    <p><strong>b:</strong> {{ resultados.b }}</p>
+    {% endif %}
+
+    {% if resultados.vertices %}
+    <p><strong>Vértices:</strong></p>
+    <ul>
+        {% for v in resultados.vertices %}
+        <li>{{ v }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if resultados.focos %}
+    <p><strong>Focos:</strong></p>
+    <ul>
+        {% for f in resultados.focos %}
+        <li>{{ f }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+{% endif %}
+
+{% if imagen %}
+    <h3>Gráfica:</h3>
+    <img src="data:image/png;base64,{{ imagen }}" alt="Gráfica de Hipérbola">
+{% endif %}
+
+{% endblock %}

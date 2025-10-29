@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mi Página{% endblock %}</title>
+
+    <style>
+        /* VARIABLES */
+        :root {
+            --nav-bg: #005f99;
+            --nav-height: 60px;
+            --content-pad: 20px;
+            --footer-bg: #005f99;
+            --btn-bg: #0077cc;
+        }
+
+        /* RESET Y BODY */
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f6f8fa;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--nav-bg);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        /* MENÚ */
+        nav {
+            background-color: var(--nav-bg);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* MAIN */
+        main {
+            padding: calc(var(--nav-height) + var(--content-pad)) 20px 40px 20px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* TARJETAS */
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0 6px 0;
+        }
+
+        input[type="number"], input[type="text"], select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--btn-bg);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #005fa3;
+        }
+
+        /* MATRICES */
+        .matrix-row {
+            margin-bottom: 5px;
+        }
+
+        .matrix-row input {
+            width: 60px;
+            text-align: center;
+            margin-right: 5px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 6px;
+        }
+
+        /* RESULTADOS */
+        .result {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--footer-bg);
+            color: white;
+            text-align: center;
+            padding: 12px 20px;
+            margin-top: 30px;
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+        }
+
+        .small {
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <header>
+        <h1>MATEMÁTICA BÁSICA</h1>
+    </header>
+
+    <nav>
+        <a href="/inicio">Inicio</a>
+        <a href="/recta">Recta</a>
+        <a href="/parabola">Parábola</a>
+        <a href="/matrices">Matrices</a>
+        <a href="/hiperbola">Hipérbola</a>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2025 - Proyecto de Matemática Básica</p>
+        <P>INTEGRANTES:</P>
+        <P> LOPEZ PILCO ELARD ANTHONY</P>
+        <P>NINA QUISPE YAMILA JILARI</P>
+        <P>MAMANI TICONA JERSON DAVID</P>
+        <p>MAMANI TITO JOEL BRUNO</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

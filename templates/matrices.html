@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Matrices{% endblock %}
+
+{% block content %}
+<h2>Matrices</h2>
+
+<form method="POST">
+  <label>Filas:</label>
+  <input type="number" name="filas" value="{{ filas }}" min="1" required>
+  <label>Columnas:</label>
+  <input type="number" name="columnas" value="{{ columnas }}" min="1" required>
+  <button type="submit">Actualizar tamaño</button>
+</form>
+
+{% if filas and columnas %}
+<form method="POST" class="matrix-form">
+  <input type="hidden" name="filas" value="{{ filas }}">
+  <input type="hidden" name="columnas" value="{{ columnas }}">
+
+  <h3>Matriz A:</h3>
+  {% for i in range(filas) %}
+    <div class="matrix-row">
+      {% for j in range(columnas) %}
+        <input type="text" name="A_{{i}}_{{j}}" required>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  <h3>Matriz B (solo necesaria para suma, resta o multiplicación):</h3>
+  {% for i in range(filas) %}
+    <div class="matrix-row">
+      {% for j in range(columnas) %}
+        <input type="text" name="B_{{i}}_{{j}}">
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  <label>Operación:</label>
+  <select name="operacion" required>
+    <option value="suma">Suma</option>
+    <option value="resta">Resta</option>
+    <option value="multiplicacion">Multiplicación</option>
+    <option value="inversa">Inversa (solo A)</option>
+    <option value="transpuesta">Transpuesta (solo A)</option>
+    <option value="determinante">Determinante (solo A)</option>
+    <option value="cofactores">Cofactores (solo A)</option>
+    <option value="adjunta">Adjunta (solo A)</option>
+  </select><br><br>
+
+  <button type="submit">Calcular</button>
+</form>
+{% endif %}
+
+{% if resultado_str %}
+<div class="card">
+  <h3>Resultado:</h3>
+  <table>
+    {% for fila in resultado_str %}
+    <tr>
+      {% for elem in fila %}
+      <td>{{ elem }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<style>
+  h2, h3 {
+      text-align: center;
+  }
+
+  .matrix-form {
+      margin-top: 15px;
+      text-align: center;
+  }
+
+  .matrix-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 5px;
+  }
+
+  .matrix-row input {
+      width: 60px;
+      text-align: center;
+      margin-right: 5px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 6px;
+  }
+
+  select, input[type="number"], button {
+      margin: 5px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #bbb;
+  }
+
+  button {
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+  }
+
+  button:hover {
+      background-color: #0056b3;
+  }
+
+  table {
+      border-collapse: collapse;
+      margin: 20px auto;
+      min-width: 200px;
+  }
+
+  td {
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      text-align: center;
+      border-radius: 4px;
+  }
+
+  .card {
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+  }
+</style>
+{% endblock %}
